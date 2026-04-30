@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/api-reference/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/authentication/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/errors/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/examples/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/getting-started/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/parameters/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+    <url>
+         <loc>https://prodloop.com/docs/sdk/observability/visual-overview/</loc>
+         <lastmod>2026-04-30</lastmod>
+    </url>
+</urlset>

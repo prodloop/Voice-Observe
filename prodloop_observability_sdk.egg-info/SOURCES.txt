@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+prodloop/__init__.py
+prodloop/client.py
+prodloop/exceptions.py
+prodloop/models.py
+prodloop_observability_sdk.egg-info/PKG-INFO
+prodloop_observability_sdk.egg-info/SOURCES.txt
+prodloop_observability_sdk.egg-info/dependency_links.txt
+prodloop_observability_sdk.egg-info/requires.txt
+prodloop_observability_sdk.egg-info/top_level.txt
