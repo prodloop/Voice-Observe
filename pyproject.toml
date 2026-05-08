@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prodloop-observability-sdk"
-version = "0.1.0"
+version = "0.1.5"
 description = "Python SDK for evaluating AI voice bot calls via Prodloop APIs."
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
+  "litellm",
   "requests>=2.31.0",
 ]
 
@@ -21,7 +22,7 @@ docs = [
 
 [project.urls]
 Homepage = "https://prodloop.com"
-Documentation = "https://prodloop.com/docs"
+Documentation = "https://observability-sdk-docs.pages.dev/"
 Repository = "https://github.com/prodloop/prodloop-observability-sdk"
 
 [tool.setuptools.packages.find]

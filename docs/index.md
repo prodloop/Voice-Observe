@@ -8,6 +8,8 @@ Use the Prodloop SDK to programmatically evaluate AI voice bot calls from Python
 - choose exactly which metrics to compute
 - pass thresholds and extraction schema
 - receive structured JSON responses
+- simulate prompt-only tester/bot conversations
+- run backend-owned self simulation or local user-orchestrated simulation
 
 ## Install
 
@@ -33,3 +35,13 @@ result = client.evaluate_call(
 
 print(result)
 ```
+
+
+## Prompt Simulation
+
+Prompt simulation lets you test a bot prompt without audio. Use `plugins.LiteLLM` to select any LiteLLM model route and choose one simulation parameter per request.
+
+- `self_simulation`: Prodloop backend runs the tester and bot with backend-owned provider credentials.
+- `user_orchestrated`: your local SDK process runs the bot with your credentials; Prodloop only receives bot replies and timing.
+
+See [Examples](examples.md) for full code.

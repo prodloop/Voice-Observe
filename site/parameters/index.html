@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://prodloop.com/docs/sdk/observability/parameters/">
+        <link rel="canonical" href="https://observability-sdk-docs.pages.dev/parameters/">
       
       
         <link rel="prev" href="../authentication/">
@@ -408,6 +408,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-each-parameter-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each parameter means
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#extraction-variables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -534,6 +545,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#what-each-parameter-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each parameter means
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#extraction-variables" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -566,6 +588,8 @@
 <ul>
 <li><code>e2e_response_time</code></li>
 <li><code>turn_by_turn_latency</code></li>
+<li><code>pause_profile</code></li>
+<li><code>audio_artifacts</code></li>
 <li><code>hallucination</code></li>
 <li><code>extraction_variables</code></li>
 <li><code>interruption_behavior</code></li>
@@ -575,9 +599,25 @@
 
 <span class="n">params</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">E2E_RESPONSE_TIME</span><span class="p">,</span>
+    <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">PAUSE_PROFILE</span><span class="p">,</span>
     <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">HALLUCINATION</span><span class="p">,</span>
 <span class="p">]</span>
 </code></pre></div>
+<h2 id="what-each-parameter-means">What each parameter means<a class="headerlink" href="#what-each-parameter-means" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>e2e_response_time</code>: average latency (ms) between one speech segment ending and the next one starting.</li>
+<li><code>turn_by_turn_latency</code>: per-gap latency values as <code>turn_index</code> + <code>latency_ms</code>.</li>
+<li><code>pause_profile</code>: deterministic pause aggregate (<code>pause_count</code>, <code>total_pause_time_ms</code>, <code>longest_pause_ms</code>).</li>
+<li><code>audio_artifacts</code>: deterministic signal quality indicators (<code>clipping_ratio</code>, <code>dc_offset</code>, risk flags).</li>
+<li><code>hallucination</code>: whether the bot introduced fabricated/incorrect content.</li>
+<li><code>extraction_variables</code>: extracts requested structured fields.</li>
+<li><code>interruption_behavior</code>: whether interruptions were handled gracefully.</li>
+</ul>
+<p>Deterministic today:
+- <code>e2e_response_time</code>
+- <code>turn_by_turn_latency</code>
+- <code>pause_profile</code>
+- <code>audio_artifacts</code></p>
 <h2 id="extraction-variables">Extraction Variables<a class="headerlink" href="#extraction-variables" title="Permanent link">&para;</a></h2>
 <p>If you include <code>extraction_variables</code>, pass both:</p>
 <ul>

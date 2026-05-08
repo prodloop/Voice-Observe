@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://prodloop.com/docs/sdk/observability/api-reference/">
+        <link rel="canonical" href="https://observability-sdk-docs.pages.dev/api-reference/">
       
       
         <link rel="prev" href="../examples/">
@@ -585,6 +585,100 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#prompt-simulation-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Simulation API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prompt Simulation API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientsimulate_prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.simulate_prompt(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_simulationchat_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_simulation(chat_id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pluginslitellm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plugins.LiteLLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pluginslitellmbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plugins.LiteLLMBot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_simulation_parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_simulation_parameters()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_credit_balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_credit_balance()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_credits_remaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_credits_remaining()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -715,6 +809,100 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-simulation-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt Simulation API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prompt Simulation API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientsimulate_prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.simulate_prompt(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_simulationchat_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_simulation(chat_id)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pluginslitellm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plugins.LiteLLM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pluginslitellmbot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        plugins.LiteLLMBot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_simulation_parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_simulation_parameters()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_credit_balance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_credit_balance()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientget_credits_remaining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.get_credits_remaining()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -955,7 +1143,52 @@
 
     </div>
 
-</div>
+</div><h2 id="prompt-simulation-api">Prompt Simulation API<a class="headerlink" href="#prompt-simulation-api" title="Permanent link">&para;</a></h2>
+<h3 id="prodloopclientsimulate_prompt"><code>ProdloopClient.simulate_prompt(...)</code><a class="headerlink" href="#prodloopclientsimulate_prompt" title="Permanent link">&para;</a></h3>
+<p>Starts a prompt simulation.</p>
+<p>Important arguments:</p>
+<ul>
+<li><code>simulation_mode</code>: <code>SimulationMode.SELF_SIMULATION</code> or <code>SimulationMode.USER_ORCHESTRATED</code>.</li>
+<li><code>prompt</code>: bot prompt under test.</li>
+<li><code>parameters</code>: exactly one <code>EvaluationParameter</code> per request.</li>
+<li><code>bot_llm</code>: required for <code>self_simulation</code>; use <code>plugins.LiteLLM(...)</code>.</li>
+<li><code>bot_turn_handler</code>: required for <code>user_orchestrated</code>; use <code>plugins.LiteLLMBot(...)</code> or any callable that returns bot text.</li>
+<li><code>max_turns</code>: integer from <code>1</code> to <code>10</code>.</li>
+<li><code>scenario</code>: optional tester scenario guidance.</li>
+</ul>
+<h3 id="prodloopclientget_simulationchat_id"><code>ProdloopClient.get_simulation(chat_id)</code><a class="headerlink" href="#prodloopclientget_simulationchat_id" title="Permanent link">&para;</a></h3>
+<p>Polls a simulation created by <code>self_simulation</code> and returns the current status, turns, transcript, and final result when complete.</p>
+<h3 id="pluginslitellm"><code>plugins.LiteLLM</code><a class="headerlink" href="#pluginslitellm" title="Permanent link">&para;</a></h3>
+<p>Generic model connector for <code>self_simulation</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">plugins</span><span class="o">.</span><span class="n">LiteLLM</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;vertex_ai/gemini-2.5-pro&quot;</span><span class="p">,</span>
+    <span class="n">temperature</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+    <span class="n">max_tokens</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="n">timeout_seconds</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<h3 id="pluginslitellmbot"><code>plugins.LiteLLMBot</code><a class="headerlink" href="#pluginslitellmbot" title="Permanent link">&para;</a></h3>
+<p>Callable local bot handler for <code>user_orchestrated</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">bot</span> <span class="o">=</span> <span class="n">plugins</span><span class="o">.</span><span class="n">LiteLLMBot</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;azure/&lt;deployment-name&gt;&quot;</span><span class="p">,</span>
+    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">&quot;You are a support bot.&quot;</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">},</span>
+<span class="p">)</span>
+</code></pre></div>
+<h3 id="prodloopclientget_simulation_parameters"><code>ProdloopClient.get_simulation_parameters()</code><a class="headerlink" href="#prodloopclientget_simulation_parameters" title="Permanent link">&para;</a></h3>
+<p>Returns currently enabled simulation parameter keys from the backend runtime config.</p>
+<div class="highlight"><pre><span></span><code><span class="n">params</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_simulation_parameters</span><span class="p">()</span>
+<span class="c1"># {&quot;version&quot;: &quot;2026-05-07&quot;, &quot;parameters&quot;: [{&quot;key&quot;: &quot;hallucination&quot;}]}</span>
+</code></pre></div>
+<p>The endpoint returns public parameter keys only. Internal execution type, such as deterministic metric vs LLM-judged, is intentionally not exposed to SDK users.</p>
+<p>For prompt simulation, <code>turn_by_turn_latency</code> is emitted in every final result automatically, even if the selected parameter is different. It is the only timing parameter exposed for prompt simulation.</p>
+<h3 id="prodloopclientget_credit_balance"><code>ProdloopClient.get_credit_balance()</code><a class="headerlink" href="#prodloopclientget_credit_balance" title="Permanent link">&para;</a></h3>
+<p>Returns API-key credit/account status without creating a billable evaluation.</p>
+<div class="highlight"><pre><span></span><code><span class="n">balance</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_credit_balance</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">balance</span><span class="p">[</span><span class="s2">&quot;credits_remaining&quot;</span><span class="p">])</span>
+</code></pre></div>
+<h3 id="prodloopclientget_credits_remaining"><code>ProdloopClient.get_credits_remaining()</code><a class="headerlink" href="#prodloopclientget_credits_remaining" title="Permanent link">&para;</a></h3>
+<p>Alias for <code>get_credit_balance()</code>.</p>
 
 
 

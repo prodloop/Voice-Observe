@@ -1,6 +1,6 @@
 site_name: Prodloop Observability SDK
 site_description: Python SDK documentation for evaluating AI voice bot calls.
-site_url: https://prodloop.com/docs/sdk/observability
+site_url: https://observability-sdk-docs.pages.dev/
 
 theme:
   name: material

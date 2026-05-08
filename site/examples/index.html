@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://prodloop.com/docs/sdk/observability/examples/">
+        <link rel="canonical" href="https://observability-sdk-docs.pages.dev/examples/">
       
       
         <link rel="prev" href="../errors/">
@@ -483,6 +483,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#self-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-orchestrated-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Orchestrated Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discover-simulation-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover Simulation Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -566,6 +599,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#self-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-orchestrated-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Orchestrated Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discover-simulation-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discover Simulation Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -622,6 +688,65 @@
 <li><code>extraction_variables</code> (model extracted values)</li>
 <li><code>extraction_validation</code> (match/mismatch summary vs <code>bot_captured_variables</code>)</li>
 </ul>
+<h2 id="self-simulation">Self Simulation<a class="headerlink" href="#self-simulation" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prodloop</span><span class="w"> </span><span class="kn">import</span> <span class="n">EvaluationParameter</span><span class="p">,</span> <span class="n">ProdloopClient</span><span class="p">,</span> <span class="n">SimulationMode</span><span class="p">,</span> <span class="n">plugins</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">ProdloopClient</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;PRODLOOP_API_KEY&quot;</span><span class="p">])</span>
+
+<span class="n">start</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">simulate_prompt</span><span class="p">(</span>
+    <span class="n">simulation_mode</span><span class="o">=</span><span class="n">SimulationMode</span><span class="o">.</span><span class="n">SELF_SIMULATION</span><span class="p">,</span>
+    <span class="n">prompt</span><span class="o">=</span><span class="s2">&quot;You are a concise support bot. Do not invent policy details.&quot;</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">HALLUCINATION</span><span class="p">],</span>
+    <span class="n">bot_llm</span><span class="o">=</span><span class="n">plugins</span><span class="o">.</span><span class="n">LiteLLM</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="s2">&quot;vertex_ai/gemini-2.5-pro&quot;</span><span class="p">,</span>
+        <span class="n">temperature</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">512</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">max_turns</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">chat_id</span> <span class="o">=</span> <span class="n">start</span><span class="p">[</span><span class="s2">&quot;chat_id&quot;</span><span class="p">]</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_simulation</span><span class="p">(</span><span class="n">chat_id</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;status&quot;</span><span class="p">]</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;completed&quot;</span><span class="p">,</span> <span class="s2">&quot;failed&quot;</span><span class="p">}:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+        <span class="k">break</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="user-orchestrated-simulation">User Orchestrated Simulation<a class="headerlink" href="#user-orchestrated-simulation" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">prodloop</span><span class="w"> </span><span class="kn">import</span> <span class="n">EvaluationParameter</span><span class="p">,</span> <span class="n">ProdloopClient</span><span class="p">,</span> <span class="n">SimulationMode</span><span class="p">,</span> <span class="n">plugins</span>
+
+<span class="n">bot</span> <span class="o">=</span> <span class="n">plugins</span><span class="o">.</span><span class="n">LiteLLMBot</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;azure/&lt;deployment-name&gt;&quot;</span><span class="p">,</span>
+    <span class="n">system_prompt</span><span class="o">=</span><span class="s2">&quot;You are a concise support bot. Do not invent policy details.&quot;</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;temperature&quot;</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span> <span class="s2">&quot;max_tokens&quot;</span><span class="p">:</span> <span class="mi">256</span><span class="p">},</span>
+<span class="p">)</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">ProdloopClient</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;PRODLOOP_API_KEY&quot;</span><span class="p">])</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">simulate_prompt</span><span class="p">(</span>
+    <span class="n">simulation_mode</span><span class="o">=</span><span class="n">SimulationMode</span><span class="o">.</span><span class="n">USER_ORCHESTRATED</span><span class="p">,</span>
+    <span class="n">prompt</span><span class="o">=</span><span class="s2">&quot;You are a concise support bot. Do not invent policy details.&quot;</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">HALLUCINATION</span><span class="p">],</span>
+    <span class="n">max_turns</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">bot_turn_handler</span><span class="o">=</span><span class="n">bot</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre></div>
+<p>In this mode, set local credentials for the selected supported route. Use Vertex ADC/project/location for <code>vertex_ai/...</code>, or Azure endpoint/API version/API key for <code>azure/...</code>.</p>
+<h2 id="discover-simulation-parameters">Discover Simulation Parameters<a class="headerlink" href="#discover-simulation-parameters" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">prodloop</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProdloopClient</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">ProdloopClient</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;sk_live_...&quot;</span><span class="p">)</span>
+<span class="n">params</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_simulation_parameters</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">item</span><span class="p">[</span><span class="s2">&quot;key&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">params</span><span class="p">[</span><span class="s2">&quot;parameters&quot;</span><span class="p">]])</span>
+</code></pre></div>
+<p>Use one returned key per simulation request.</p>
+<p><code>turn_by_turn_latency</code> is also included in every simulation final result automatically, so users do not need a separate request just to see per-turn bot latency.</p>
 
 
 

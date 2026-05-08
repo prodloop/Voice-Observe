@@ -1,0 +1,31 @@
+# Build and packaging artifacts
+/build/
+/dist/
+/*.egg-info/
+/prodloop_observability_sdk.egg-info/
+
+# Generated documentation site
+/site/
+
+# Python caches and virtualenvs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local environment/secrets
+.env
+.env.*
+!.env.example
+examples/.env
+!examples/.env.example
+
+# Local editor/OS files
+.DS_Store
+.idea/
+.vscode/
+

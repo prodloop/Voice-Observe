@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://prodloop.com/docs/sdk/observability/authentication/">
+        <link rel="canonical" href="https://observability-sdk-docs.pages.dev/authentication/">
       
       
         <link rel="prev" href="../getting-started/">
@@ -391,6 +391,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#bot-provider-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bot Provider Credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -544,6 +555,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#bot-provider-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bot Provider Credentials
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -574,6 +596,10 @@
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">ProdloopClient</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">&quot;PRODLOOP_API_KEY&quot;</span><span class="p">])</span>
 </code></pre></div>
+<h2 id="bot-provider-credentials">Bot Provider Credentials<a class="headerlink" href="#bot-provider-credentials" title="Permanent link">&para;</a></h2>
+<p>Prodloop API authentication is separate from bot provider credentials.</p>
+<p>For <code>self_simulation</code>, bot provider credentials live on the Prodloop backend. Your SDK code sends only the model route and options.</p>
+<p>For <code>user_orchestrated</code>, bot provider credentials stay in your local environment because your process runs the bot. Currently document-supported local bot routes are Vertex AI (<code>vertex_ai/...</code>) and Azure OpenAI (<code>azure/...</code>). Configure Vertex ADC/service-account variables or Azure endpoint/API version/API key locally. Do not send these credentials to Prodloop.</p>
 
 
 

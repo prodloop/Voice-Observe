@@ -10,7 +10,7 @@
       
       
       
-        <link rel="canonical" href="https://prodloop.com/docs/sdk/observability/getting-started/">
+        <link rel="canonical" href="https://observability-sdk-docs.pages.dev/getting-started/">
       
       
         <link rel="prev" href="../visual-overview/">
@@ -386,6 +386,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#first-prompt-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First Prompt Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -588,6 +599,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#first-prompt-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First Prompt Simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -610,7 +632,8 @@
 <ul>
 <li>Python 3.9+</li>
 <li>valid Prodloop API key</li>
-<li>local audio file (<code>.mp3</code>, <code>.wav</code>, <code>.webm</code>, etc.)</li>
+<li>local audio file (<code>.mp3</code>, <code>.wav</code>, <code>.webm</code>, etc.) for call evaluation</li>
+<li><code>litellm</code> provider credentials when running local <code>user_orchestrated</code> bot simulations</li>
 </ul>
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>prodloop-observability-sdk
@@ -639,6 +662,22 @@
     <span class="n">bot_captured_variables</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;customer_name&quot;</span><span class="p">:</span> <span class="s2">&quot;ram&quot;</span><span class="p">},</span>
 <span class="p">)</span>
 </code></pre></div>
+<h2 id="first-prompt-simulation">First Prompt Simulation<a class="headerlink" href="#first-prompt-simulation" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">prodloop</span><span class="w"> </span><span class="kn">import</span> <span class="n">EvaluationParameter</span><span class="p">,</span> <span class="n">ProdloopClient</span><span class="p">,</span> <span class="n">SimulationMode</span><span class="p">,</span> <span class="n">plugins</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">ProdloopClient</span><span class="p">(</span><span class="n">api_key</span><span class="o">=</span><span class="s2">&quot;sk_live_...&quot;</span><span class="p">)</span>
+
+<span class="n">start</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">simulate_prompt</span><span class="p">(</span>
+    <span class="n">simulation_mode</span><span class="o">=</span><span class="n">SimulationMode</span><span class="o">.</span><span class="n">SELF_SIMULATION</span><span class="p">,</span>
+    <span class="n">prompt</span><span class="o">=</span><span class="s2">&quot;You are a concise support bot. Do not invent policy details.&quot;</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">HALLUCINATION</span><span class="p">],</span>
+    <span class="n">bot_llm</span><span class="o">=</span><span class="n">plugins</span><span class="o">.</span><span class="n">LiteLLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;vertex_ai/gemini-2.5-pro&quot;</span><span class="p">),</span>
+    <span class="n">max_turns</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">start</span><span class="p">[</span><span class="s2">&quot;chat_id&quot;</span><span class="p">])</span>
+</code></pre></div>
+<p><code>self_simulation</code> returns a <code>chat_id</code> immediately. Poll with <code>client.get_simulation(chat_id)</code> until <code>status</code> is <code>completed</code> or <code>failed</code>.</p>
 
 
 

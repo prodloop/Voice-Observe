@@ -4,6 +4,9 @@ prodloop/__init__.py
 prodloop/client.py
 prodloop/exceptions.py
 prodloop/models.py
+prodloop/plugins/__init__.py
+prodloop/plugins/_utils.py
+prodloop/plugins/litellm.py
 prodloop_observability_sdk.egg-info/PKG-INFO
 prodloop_observability_sdk.egg-info/SOURCES.txt
 prodloop_observability_sdk.egg-info/dependency_links.txt
