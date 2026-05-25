@@ -31,7 +31,7 @@ The SDK raises typed exceptions:
 Common simulation errors:
 
 - `BOT_PROVIDER_NOT_CONFIGURED`: selected `self_simulation` model route is not configured on the backend. Configure provider credentials on the backend or use `user_orchestrated`.
-- `BOT_LLM_REQUEST_FAILED`: provider request failed. The backend returns a safe user-facing error and does not expose provider internals.
+- `BOT_LLM_REQUEST_FAILED`: provider request failed. The backend returns a safe user-facing error and does not expose provider error details.
 - `BAD_SIMULATION_REQUEST`: invalid simulation request, such as missing `bot_llm`, missing prompt, unsupported parameter, or more than one parameter.
 
 For failed simulation parameters, check `final_result.parameter_results[*].prompt_patch_lines` and `prompt_patch_location` for suggested prompt changes.

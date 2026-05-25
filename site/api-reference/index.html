@@ -506,6 +506,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="ProdloopClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientevaluate_call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.evaluate_call(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -732,6 +749,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="ProdloopClient">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prodloopclientevaluate_call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ProdloopClient.evaluate_call(...)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -969,7 +1003,25 @@
 
     </div>
 
-</div><h2 id="models">Models<a class="headerlink" href="#models" title="Permanent link">&para;</a></h2>
+</div><h3 id="prodloopclientevaluate_call"><code>ProdloopClient.evaluate_call(...)</code><a class="headerlink" href="#prodloopclientevaluate_call" title="Permanent link">&para;</a></h3>
+<p>Uploads a call recording for post-call evaluation.</p>
+<p>Important arguments:</p>
+<ul>
+<li><code>audio_file_path</code>: local audio file to evaluate.</li>
+<li><code>parameters</code>: one or more <code>EvaluationParameter</code> values.</li>
+<li><code>thresholds</code>: optional thresholds for deterministic timing metrics.</li>
+<li><code>extraction_schema</code>: required when requesting <code>extraction_variables</code>.</li>
+<li><code>bot_captured_variables</code>: required when requesting <code>extraction_variables</code>.</li>
+<li><code>input_prompt</code>: required for <code>hallucination</code> and prompt-aware checks.</li>
+</ul>
+<p>Prompt-aware checks compare the call against <code>input_prompt</code> and return a compact object:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;passed&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;explanation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;...&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>passed</code> can be <code>"true"</code>, <code>"false"</code>, or <code>"N/A"</code>. <code>"N/A"</code> means the parameter was not relevant to the supplied prompt or the call did not exercise enough of that behavior to judge it.</p>
+<h2 id="models">Models<a class="headerlink" href="#models" title="Permanent link">&para;</a></h2>
 
 
 <div class="doc doc-object doc-class">
@@ -1153,11 +1205,12 @@
 <li><code>parameters</code>: exactly one <code>EvaluationParameter</code> per request.</li>
 <li><code>bot_llm</code>: required for <code>self_simulation</code>; use <code>plugins.LiteLLM(...)</code>.</li>
 <li><code>bot_turn_handler</code>: required for <code>user_orchestrated</code>; use <code>plugins.LiteLLMBot(...)</code> or any callable that returns bot text.</li>
-<li><code>max_turns</code>: integer from <code>1</code> to <code>10</code>.</li>
+<li><code>max_turns</code>: integer from <code>1</code> to <code>10</code>; in adaptive simulations this is the turns-per-conversation limit.</li>
+<li><code>adaptive_max_conversations</code>: optional integer from <code>1</code> to <code>50</code>; controls the maximum number of adaptive conversations.</li>
 <li><code>scenario</code>: optional tester scenario guidance.</li>
 </ul>
 <h3 id="prodloopclientget_simulationchat_id"><code>ProdloopClient.get_simulation(chat_id)</code><a class="headerlink" href="#prodloopclientget_simulationchat_id" title="Permanent link">&para;</a></h3>
-<p>Polls a simulation created by <code>self_simulation</code> and returns the current status, turns, transcript, and final result when complete.</p>
+<p>Polls a simulation created by <code>self_simulation</code> and returns the current status, turns, transcript, and final result when complete. Adaptive final results include <code>stop_reason</code> and <code>stop_message</code>, including <code>budget_exhausted</code> when the configured adaptive budget is used before full coverage.</p>
 <h3 id="pluginslitellm"><code>plugins.LiteLLM</code><a class="headerlink" href="#pluginslitellm" title="Permanent link">&para;</a></h3>
 <p>Generic model connector for <code>self_simulation</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">plugins</span><span class="o">.</span><span class="n">LiteLLM</span><span class="p">(</span>

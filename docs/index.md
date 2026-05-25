@@ -7,6 +7,7 @@ Use the Prodloop SDK to programmatically evaluate AI voice bot calls from Python
 - send call recordings for evaluation
 - choose exactly which metrics to compute
 - pass thresholds and extraction schema
+- grade real calls against the bot prompt used in production
 - receive structured JSON responses
 - simulate prompt-only tester/bot conversations
 - run backend-owned self simulation or local user-orchestrated simulation

@@ -654,6 +654,17 @@
 
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
 </code></pre></div>
+<p>For prompt-aware checks, pass the bot prompt used during the call as <code>input_prompt</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">evaluate_call</span><span class="p">(</span>
+    <span class="n">audio_file_path</span><span class="o">=</span><span class="s2">&quot;sample_call.mp3&quot;</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">SECTION_SEQUENCING</span><span class="p">,</span>
+        <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">INTERNAL_JARGON_LEAKAGE</span><span class="p">,</span>
+    <span class="p">],</span>
+    <span class="n">input_prompt</span><span class="o">=</span><span class="s2">&quot;The production prompt used by the bot during this call...&quot;</span><span class="p">,</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Prompt-aware results return <code>passed</code> as <code>"true"</code>, <code>"false"</code>, or <code>"N/A"</code>. <code>N/A</code> means the parameter was not relevant to the supplied prompt or was not exercised enough in that call.</p>
 <p>For extraction validation use:</p>
 <div class="highlight"><pre><span></span><code><span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">evaluate_call</span><span class="p">(</span>
     <span class="n">audio_file_path</span><span class="o">=</span><span class="s2">&quot;sample_call.mp3&quot;</span><span class="p">,</span>
@@ -672,12 +683,13 @@
     <span class="n">prompt</span><span class="o">=</span><span class="s2">&quot;You are a concise support bot. Do not invent policy details.&quot;</span><span class="p">,</span>
     <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">HALLUCINATION</span><span class="p">],</span>
     <span class="n">bot_llm</span><span class="o">=</span><span class="n">plugins</span><span class="o">.</span><span class="n">LiteLLM</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">&quot;vertex_ai/gemini-2.5-pro&quot;</span><span class="p">),</span>
-    <span class="n">max_turns</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">max_turns</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">adaptive_max_conversations</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">start</span><span class="p">[</span><span class="s2">&quot;chat_id&quot;</span><span class="p">])</span>
 </code></pre></div>
-<p><code>self_simulation</code> returns a <code>chat_id</code> immediately. Poll with <code>client.get_simulation(chat_id)</code> until <code>status</code> is <code>completed</code> or <code>failed</code>.</p>
+<p><code>self_simulation</code> returns a <code>chat_id</code> immediately. Poll with <code>client.get_simulation(chat_id)</code> until <code>status</code> is <code>completed</code> or <code>failed</code>. In adaptive simulations, <code>max_turns</code> is the turns-per-conversation limit and <code>adaptive_max_conversations</code> is the conversation exploration limit.</p>
 
 
 

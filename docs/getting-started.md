@@ -32,6 +32,21 @@ response = client.evaluate_call(
 print(response)
 ```
 
+For prompt-aware checks, pass the bot prompt used during the call as `input_prompt`:
+
+```python
+response = client.evaluate_call(
+    audio_file_path="sample_call.mp3",
+    parameters=[
+        EvaluationParameter.SECTION_SEQUENCING,
+        EvaluationParameter.INTERNAL_JARGON_LEAKAGE,
+    ],
+    input_prompt="The production prompt used by the bot during this call...",
+)
+```
+
+Prompt-aware results return `passed` as `"true"`, `"false"`, or `"N/A"`. `N/A` means the parameter was not relevant to the supplied prompt or was not exercised enough in that call.
+
 For extraction validation use:
 
 ```python
@@ -56,10 +71,11 @@ start = client.simulate_prompt(
     prompt="You are a concise support bot. Do not invent policy details.",
     parameters=[EvaluationParameter.HALLUCINATION],
     bot_llm=plugins.LiteLLM(model="vertex_ai/gemini-2.5-pro"),
-    max_turns=5,
+    max_turns=10,
+    adaptive_max_conversations=50,
 )
 
 print(start["chat_id"])
 ```
 
-`self_simulation` returns a `chat_id` immediately. Poll with `client.get_simulation(chat_id)` until `status` is `completed` or `failed`.
+`self_simulation` returns a `chat_id` immediately. Poll with `client.get_simulation(chat_id)` until `status` is `completed` or `failed`. In adaptive simulations, `max_turns` is the turns-per-conversation limit and `adaptive_max_conversations` is the conversation exploration limit.

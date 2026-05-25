@@ -1,4 +1,4 @@
-"""User-orchestrated demo using the installed PyPI SDK and Vertex AI Gemini.
+"""User-orchestrated example using the Prodloop SDK and Vertex AI Gemini.
 
 Use this when your local process should run the bot model with your own Vertex
 credentials. Prodloop runs the tester and grader, while this script sends only
@@ -85,6 +85,18 @@ def real_bot_turn_handler(
     return result
 
 
+def _print_stop_reason(final_response: Mapping[str, Any]) -> None:
+    final_result = final_response.get("final_result")
+    if not isinstance(final_result, Mapping):
+        return
+    stop_reason = final_result.get("stop_reason")
+    stop_message = final_result.get("stop_message")
+    if stop_reason:
+        print(f"stop_reason: {stop_reason}", flush=True)
+    if stop_message:
+        print(f"stop_message: {stop_message}", flush=True)
+
+
 def _print_prompt_patch_suggestions(final_response: Mapping[str, Any]) -> None:
     final_result = final_response.get("final_result")
     if not isinstance(final_result, Mapping):
@@ -134,17 +146,17 @@ def main() -> None:
         "You are a concise food delivery support assistant. "
         "Answer only from available conversation context."
     )
-    max_turns = 5
+    max_turns = 10
     _log("Starting user_orchestrated simulation...")
-    # We call the JSON endpoints directly here so the demo can print chat_id
-    # immediately and show the wire flow turn by turn.
-    current_response = client._post_json(  # noqa: SLF001 - demo intentionally exposes the wire flow.
+    # Start the simulation first so the chat_id is visible before bot turns are submitted.
+    current_response = client._post_json(
         "/simulate/start",
         {
             "simulation_mode": SimulationMode.USER_ORCHESTRATED.value,
             "prompt": prompt,
             "parameters": [EvaluationParameter.HALLUCINATION.value],
             "max_turns": max_turns,
+            "adaptive_max_conversations": 50,
             "scenario": (
                 "A customer reports delayed delivery and then asks about a possible extra charge."
             ),
@@ -166,7 +178,7 @@ def main() -> None:
         handler_output = real_bot_turn_handler(tester_message, transcript)
         # Only the bot reply and measured local bot latency are sent to Prodloop.
         # Provider credentials stay in this process.
-        current_response = client._post_json(  # noqa: SLF001 - demo intentionally exposes the wire flow.
+        current_response = client._post_json(
             "/simulate/turn",
             {
                 "chat_id": chat_id,
@@ -175,9 +187,17 @@ def main() -> None:
             },
             None,
         )
+        progress = current_response.get("progress") or {}
         _log(
             f"submitted turn={_TURN_COUNTER} status={current_response.get('status')} "
-            f"chat_id={chat_id}"
+            f"chat_id={chat_id} "
+            f"phase={progress.get('current_phase')} "
+            f"activity={progress.get('latest_activity')} "
+            f"conversation={progress.get('current_conversation')}/"
+            f"{progress.get('max_conversations')} "
+            f"turns_completed={progress.get('turns_completed')}/"
+            f"{progress.get('max_total_turns')} "
+            f"eta={progress.get('estimated_completion')}"
         )
 
     final_response = current_response
@@ -207,6 +227,7 @@ def main() -> None:
             )
     _log("final response:")
     print(final_response, flush=True)
+    _print_stop_reason(final_response)
     _print_prompt_patch_suggestions(final_response)
 
 

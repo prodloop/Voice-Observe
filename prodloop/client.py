@@ -110,7 +110,8 @@ class ProdloopClient:
         parameters: Sequence[ParameterInput],
         bot_llm: Optional[BotLLMInput] = None,
         simulation_mode: Union[SimulationMode, str] = SimulationMode.SELF_SIMULATION,
-        max_turns: int = 3,
+        max_turns: int = 10,
+        adaptive_max_conversations: Optional[int] = None,
         scenario: Optional[str] = None,
         bot_turn_handler: Optional[
             Callable[
@@ -127,6 +128,8 @@ class ProdloopClient:
             raise ValidationError("prompt is required.")
         if max_turns < 1:
             raise ValidationError("max_turns must be at least 1.")
+        if adaptive_max_conversations is not None and adaptive_max_conversations < 1:
+            raise ValidationError("adaptive_max_conversations must be at least 1.")
         if len(normalized_parameters) != 1:
             raise ValidationError(
                 "Simulation currently supports exactly one parameter per run."
@@ -138,6 +141,8 @@ class ProdloopClient:
             "parameters": list(normalized_parameters),
             "max_turns": int(max_turns),
         }
+        if adaptive_max_conversations is not None:
+            payload["adaptive_max_conversations"] = int(adaptive_max_conversations)
         if scenario and scenario.strip():
             payload["scenario"] = scenario.strip()
 

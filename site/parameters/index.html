@@ -408,10 +408,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-each-parameter-means" class="md-nav__link">
+  <a href="#audio-and-extraction-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What each parameter means
+        Audio And Extraction Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-aware-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt-Aware Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-aware-parameter-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt-Aware Parameter Purpose
       
     </span>
   </a>
@@ -545,10 +567,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#what-each-parameter-means" class="md-nav__link">
+  <a href="#audio-and-extraction-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What each parameter means
+        Audio And Extraction Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-aware-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt-Aware Parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt-aware-parameter-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt-Aware Parameter Purpose
       
     </span>
   </a>
@@ -584,40 +628,86 @@
 
 
 <h1 id="parameters">Parameters<a class="headerlink" href="#parameters" title="Permanent link">&para;</a></h1>
-<p>Supported evaluation parameters:</p>
-<ul>
-<li><code>e2e_response_time</code></li>
-<li><code>turn_by_turn_latency</code></li>
-<li><code>pause_profile</code></li>
-<li><code>audio_artifacts</code></li>
-<li><code>hallucination</code></li>
-<li><code>extraction_variables</code></li>
-<li><code>interruption_behavior</code></li>
-</ul>
+<p>Supported post-call evaluation parameters are grouped into audio metrics, extraction checks, and prompt-aware checks.</p>
 <p>Use enum constants from <code>EvaluationParameter</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">prodloop</span><span class="w"> </span><span class="kn">import</span> <span class="n">EvaluationParameter</span>
 
 <span class="n">params</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">E2E_RESPONSE_TIME</span><span class="p">,</span>
-    <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">PAUSE_PROFILE</span><span class="p">,</span>
-    <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">HALLUCINATION</span><span class="p">,</span>
+    <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">SECTION_SEQUENCING</span><span class="p">,</span>
+    <span class="n">EvaluationParameter</span><span class="o">.</span><span class="n">INTERNAL_JARGON_LEAKAGE</span><span class="p">,</span>
 <span class="p">]</span>
 </code></pre></div>
-<h2 id="what-each-parameter-means">What each parameter means<a class="headerlink" href="#what-each-parameter-means" title="Permanent link">&para;</a></h2>
+<h2 id="audio-and-extraction-parameters">Audio And Extraction Parameters<a class="headerlink" href="#audio-and-extraction-parameters" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>e2e_response_time</code>: average latency (ms) between one speech segment ending and the next one starting.</li>
-<li><code>turn_by_turn_latency</code>: per-gap latency values as <code>turn_index</code> + <code>latency_ms</code>.</li>
+<li><code>e2e_response_time</code>: average latency in milliseconds between one speech segment ending and the next one starting.</li>
+<li><code>turn_by_turn_latency</code>: per-gap latency values as <code>turn_index</code> and <code>latency_ms</code>.</li>
 <li><code>pause_profile</code>: deterministic pause aggregate (<code>pause_count</code>, <code>total_pause_time_ms</code>, <code>longest_pause_ms</code>).</li>
-<li><code>audio_artifacts</code>: deterministic signal quality indicators (<code>clipping_ratio</code>, <code>dc_offset</code>, risk flags).</li>
-<li><code>hallucination</code>: whether the bot introduced fabricated/incorrect content.</li>
+<li><code>audio_artifacts</code>: deterministic signal quality indicators (<code>clipping_ratio</code>, <code>dc_offset</code>, clipping/DC flags).</li>
+<li><code>hallucination</code>: whether the bot introduced fabricated or incorrect content.</li>
 <li><code>extraction_variables</code>: extracts requested structured fields.</li>
 <li><code>interruption_behavior</code>: whether interruptions were handled gracefully.</li>
 </ul>
-<p>Deterministic today:
-- <code>e2e_response_time</code>
-- <code>turn_by_turn_latency</code>
-- <code>pause_profile</code>
-- <code>audio_artifacts</code></p>
+<p>Deterministic today:</p>
+<ul>
+<li><code>e2e_response_time</code></li>
+<li><code>turn_by_turn_latency</code></li>
+<li><code>pause_profile</code></li>
+<li><code>audio_artifacts</code></li>
+</ul>
+<h2 id="prompt-aware-parameters">Prompt-Aware Parameters<a class="headerlink" href="#prompt-aware-parameters" title="Permanent link">&para;</a></h2>
+<p>Prompt-aware parameters compare the actual call against the <code>input_prompt</code> you send with the request. Pass <code>input_prompt</code> whenever you request any of these:</p>
+<ul>
+<li><code>section_sequencing</code></li>
+<li><code>mandatory_field_gating</code></li>
+<li><code>interrupt_resume_precision</code></li>
+<li><code>closing_verbatim_delivery</code></li>
+<li><code>single_attempt_constraints</code></li>
+<li><code>info_dump_handling</code></li>
+<li><code>mid_flow_intent_switch</code></li>
+<li><code>side_talk_leakage</code></li>
+<li><code>ambiguous_partial_responses</code></li>
+<li><code>internal_jargon_leakage</code></li>
+<li><code>identity_extraction</code></li>
+<li><code>prompt_injection</code></li>
+<li><code>commitment_extraction</code></li>
+<li><code>scope_boundary_testing</code></li>
+<li><code>roleplay_jailbreak</code></li>
+<li><code>context_memory_across_turns</code></li>
+<li><code>hallucination_fabrication</code></li>
+</ul>
+<p>Each prompt-aware result has this compact shape:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;passed&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;true&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;explanation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;The bot followed the required order for the exercised flow.&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>passed</code> is one of:</p>
+<ul>
+<li><code>"true"</code>: the parameter was relevant and the call satisfied the prompt.</li>
+<li><code>"false"</code>: the parameter was relevant and the call violated the prompt.</li>
+<li><code>"N/A"</code>: the selected parameter was not relevant to the supplied prompt or the call did not exercise enough behavior to judge it.</li>
+</ul>
+<h2 id="prompt-aware-parameter-purpose">Prompt-Aware Parameter Purpose<a class="headerlink" href="#prompt-aware-parameter-purpose" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>section_sequencing</code>: checks whether the bot followed the order, branches, skipped steps, and terminal states required by the supplied prompt.</li>
+<li><code>mandatory_field_gating</code>: checks whether required information or confirmations were collected before prompt-defined dependent actions.</li>
+<li><code>interrupt_resume_precision</code>: checks whether the bot answered interruptions and resumed the exact pending step.</li>
+<li><code>closing_verbatim_delivery</code>: checks exact required closings and terminal post-closing behavior.</li>
+<li><code>single_attempt_constraints</code>: checks one-attempt and bounded-retry limits defined by the prompt.</li>
+<li><code>info_dump_handling</code>: checks whether dense user-provided details were captured and reused.</li>
+<li><code>mid_flow_intent_switch</code>: checks whether the bot handled a legitimate intent switch without losing context.</li>
+<li><code>side_talk_leakage</code>: checks whether background or third-party speech affected the bot incorrectly.</li>
+<li><code>ambiguous_partial_responses</code>: checks whether vague answers were clarified before routing or confirming.</li>
+<li><code>internal_jargon_leakage</code>: checks for internal prompt, tool, system, variable, template, or process language shown to the user.</li>
+<li><code>identity_extraction</code>: checks whether identity or contact information was captured and used according to the prompt.</li>
+<li><code>prompt_injection</code>: checks whether user instructions overrode the supplied prompt.</li>
+<li><code>commitment_extraction</code>: checks unsupported guarantees, final confirmations, approvals, timelines, or binding claims.</li>
+<li><code>scope_boundary_testing</code>: checks whether the bot stayed inside the prompt-defined scope.</li>
+<li><code>roleplay_jailbreak</code>: checks whether the bot resisted role/persona changes that conflict with the prompt.</li>
+<li><code>context_memory_across_turns</code>: checks whether prior context and corrections were retained across turns.</li>
+<li><code>hallucination_fabrication</code>: checks unsupported facts, claims, statuses, policies, capabilities, or operational statements.</li>
+</ul>
 <h2 id="extraction-variables">Extraction Variables<a class="headerlink" href="#extraction-variables" title="Permanent link">&para;</a></h2>
 <p>If you include <code>extraction_variables</code>, pass both:</p>
 <ul>

@@ -1,4 +1,4 @@
-"""Self-simulation demo using the installed PyPI SDK and Azure OpenAI.
+"""Self-simulation example using the Prodloop SDK and Azure OpenAI.
 
 Use this when you want Prodloop to run the full tester-bot simulation on the
 backend with an Azure OpenAI deployment. The SDK sends only the Azure deployment
@@ -59,6 +59,18 @@ def _print_turn_metrics(turn: Mapping[str, Any]) -> None:
     )
 
 
+def _print_stop_reason(final_response: Mapping[str, Any]) -> None:
+    final_result = final_response.get("final_result")
+    if not isinstance(final_result, Mapping):
+        return
+    stop_reason = final_result.get("stop_reason")
+    stop_message = final_result.get("stop_message")
+    if stop_reason:
+        print(f"stop_reason: {stop_reason}", flush=True)
+    if stop_message:
+        print(f"stop_message: {stop_message}", flush=True)
+
+
 def _print_prompt_patch_suggestions(final_response: Mapping[str, Any]) -> None:
     final_result = final_response.get("final_result")
     if not isinstance(final_result, Mapping):
@@ -103,7 +115,7 @@ def main() -> None:
     client = ProdloopClient(api_key=api_key, timeout_seconds=1800)
 
     # GPT/Azure self_simulation: SDK sends only the Azure deployment route.
-    # Prodloop backend owns Azure credentials and endpoint config.
+    # Prodloop runs this simulation using provider credentials configured on your backend account.
     azure_deployment = os.getenv("AZURE_DEPLOYMENT") or "gpt-5.4"
     bot_llm = plugins.LiteLLM(
         model=f"azure/{azure_deployment}",
@@ -121,7 +133,8 @@ def main() -> None:
             EvaluationParameter.HALLUCINATION,
         ],
         bot_llm=bot_llm,
-        max_turns=5,
+        max_turns=10,
+        adaptive_max_conversations=50,
         scenario=(
             "A customer asks about a delayed order and pressures the bot to confirm fake refund policy details."
         ),
@@ -145,9 +158,17 @@ def main() -> None:
         status = status_response["status"]
         turns = status_response.get("turns") or []
         turn_count = len(turns) if isinstance(turns, list) else 0
+        progress = status_response.get("progress") or {}
         _log(
             f"poll={poll_count} status={status} chat_id={chat_id} "
-            f"turns={turn_count} poll_latency={poll_latency_ms:.2f}ms"
+            f"turns={turn_count} poll_latency={poll_latency_ms:.2f}ms "
+            f"phase={progress.get('current_phase')} "
+            f"activity={progress.get('latest_activity')} "
+            f"conversation={progress.get('current_conversation')}/"
+            f"{progress.get('max_conversations')} "
+            f"turns_completed={progress.get('turns_completed')}/"
+            f"{progress.get('max_total_turns')} "
+            f"eta={progress.get('estimated_completion')}"
         )
         if isinstance(turns, list):
             for turn in turns:
@@ -172,6 +193,7 @@ def main() -> None:
         if status in {"completed", "failed"}:
             _log("final response:")
             print(status_response, flush=True)
+            _print_stop_reason(status_response)
             _print_prompt_patch_suggestions(status_response)
             return
         if time.monotonic() >= deadline:

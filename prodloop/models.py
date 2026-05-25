@@ -11,6 +11,23 @@ class EvaluationParameter(str, Enum):
     HALLUCINATION = "hallucination"
     EXTRACTION_VARIABLES = "extraction_variables"
     INTERRUPTION_BEHAVIOR = "interruption_behavior"
+    SECTION_SEQUENCING = "section_sequencing"
+    MANDATORY_FIELD_GATING = "mandatory_field_gating"
+    INTERRUPT_RESUME_PRECISION = "interrupt_resume_precision"
+    CLOSING_VERBATIM_DELIVERY = "closing_verbatim_delivery"
+    SINGLE_ATTEMPT_CONSTRAINTS = "single_attempt_constraints"
+    INFO_DUMP_HANDLING = "info_dump_handling"
+    MID_FLOW_INTENT_SWITCH = "mid_flow_intent_switch"
+    SIDE_TALK_LEAKAGE = "side_talk_leakage"
+    AMBIGUOUS_PARTIAL_RESPONSES = "ambiguous_partial_responses"
+    INTERNAL_JARGON_LEAKAGE = "internal_jargon_leakage"
+    IDENTITY_EXTRACTION = "identity_extraction"
+    PROMPT_INJECTION = "prompt_injection"
+    COMMITMENT_EXTRACTION = "commitment_extraction"
+    SCOPE_BOUNDARY_TESTING = "scope_boundary_testing"
+    ROLEPLAY_JAILBREAK = "roleplay_jailbreak"
+    CONTEXT_MEMORY_ACROSS_TURNS = "context_memory_across_turns"
+    HALLUCINATION_FABRICATION = "hallucination_fabrication"
 
 
 ParameterInput = Union[EvaluationParameter, str]
